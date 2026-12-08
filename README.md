@@ -8,6 +8,46 @@ Vous construisez, en équipe, l'API back-end d'une plateforme de billetterie d'�
 
 > **À rédiger par votre équipe (ticket BIL-101).** Décrivez ici, pas à pas, comment lancer le projet sur une machine neuve. Un autre membre de l'équipe doit pouvoir suivre cette section sans aide.
 
+## Démarrage
+
+### Prérequis
+- Docker Desktop (avec Docker Compose)
+- Git
+
+### Installation
+
+```bash
+git clone <url-du-repo> ticket hub-group-7
+cd ticket hub-group-7
+cp .env.example .env
+docker compose up -d
+docker compose exec app composer install
+docker compose exec app php artisan key:generate
+docker compose exec app php artisan migrate
+```
+
+L'application est disponible sur http://localhost:8000
+(vérification : http://localhost:8000/up doit afficher « Application up »).
+
+### Tests
+
+```bash
+docker compose exec app php artisan test
+```
+
+Les tests utilisent la base `billetterie_testing`, créée automatiquement
+au premier démarrage de MySQL.
+
+### Dépannage
+
+> **`Access denied` (erreur 1044 ou 1045)** : un ancien volume MySQL existe
+> avec d'autres identifiants. Réinitialisez-le (efface les données locales) :
+> ```bash
+> docker compose down -v
+> docker compose up -d
+> docker compose exec app php artisan migrate
+> ```
+
 ## Ce que contient le dépôt
 
 | Élément          | Détail                                                                           |
