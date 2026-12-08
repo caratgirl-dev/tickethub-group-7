@@ -16,7 +16,7 @@
         "larastan/larastan": "^3.16",
         "laravel/pail": "^1.2.5",
         "laravel/pao": "^1.0.6",
-        "laravel/pint": "^1.27",
+        "laravel/pint": "^1.32",
         "mockery/mockery": "^1.6",
         "nunomaduro/collision": "^8.6",
         "pestphp/pest": "^5.3",
@@ -68,8 +68,18 @@
         ],
         "pre-package-uninstall": [
             "Illuminate\\Foundation\\ComposerScripts::prePackageUninstall"
+        ],
+         "check": [
+        "vendor/bin/pint --test",
+        "vendor/bin/phpstan analyse --memory-limit=1G",
+        "@php artisan test"
         ]
     },
+
+    "scripts-descriptions": {
+    "check": "Vérifie le style (Pint), l'analyse statique (PHPStan) et lance les tests"
+    },
+
     "extra": {
         "laravel": {
             "dont-discover": []
