@@ -22,6 +22,7 @@ class EventResource extends JsonResource
             'starts_at' => $this->starts_at->toIso8601String(),
             'ends_at' => $this->ends_at?->toIso8601String(),
             'venue' => new VenueResource($this->whenLoaded('venue')),
+            'ticket_categories' => TicketCategoryResource::collection($this->whenLoaded('ticketCategories')),
         ];
     }
 }
