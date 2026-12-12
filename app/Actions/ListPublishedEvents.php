@@ -2,7 +2,7 @@
 
 namespace App\Actions;
 
-use App\Enums\EventStatus;
+use App\Data\EventFilters;
 use App\Models\Event;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
@@ -11,11 +11,15 @@ class ListPublishedEvents
     /**
      * @return LengthAwarePaginator<int, Event>
      */
-    public function handle(int $perPage = 15): LengthAwarePaginator
+    public function handle(EventFilters $filters, int $perPage = 15): LengthAwarePaginator
     {
         return Event::query()
-            ->where('status', EventStatus::Published)
-            ->where('starts_at', '>', now())
+            ->published()
+            ->upcoming()
+            ->when($filters->city, fn ($q, $city) => $q->inCity($city))
+            ->when($filters->category, fn ($q, $category) => $q->inCategory($category))
+            ->when($filters->startsAfter, fn ($q, $date) => $q->startsAfter($date))
+            ->when($filters->startsBefore, fn ($q, $date) => $q->startsBefore($date))
             ->with('venue')
             ->orderBy('starts_at')
             ->orderBy('id')

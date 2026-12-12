@@ -1,0 +1,54 @@
+<?php
+
+namespace App\Http\Requests\Api\V1;
+
+use App\Data\EventFilters;
+use App\Enums\EventCategory;
+use Carbon\CarbonImmutable;
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+
+class ListEventsRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function rules(): array
+    {
+        return [
+            'filter' => ['sometimes', 'array:city,category,starts_after,starts_before'],
+            'filter.city' => ['sometimes', 'string', 'max:100'],
+            'filter.category' => ['sometimes', Rule::enum(EventCategory::class)],
+            'filter.starts_after' => ['sometimes', 'date'],
+            'filter.starts_before' => ['sometimes', 'date', 'after_or_equal:filter.starts_after'],
+            'per_page' => ['sometimes', 'integer', 'between:1,100'],
+        ];
+    }
+
+    public function filters(): EventFilters
+    {
+        /** @var array<string, string> $filter */
+        $filter = $this->validated('filter', []);
+
+        return new EventFilters(
+            city: $filter['city'] ?? null,
+            category: isset($filter['category']) ? EventCategory::from($filter['category']) : null,
+            startsAfter: isset($filter['starts_after'])
+                ? CarbonImmutable::parse($filter['starts_after'])->startOfDay()
+                : null,
+            startsBefore: isset($filter['starts_before'])
+                ? CarbonImmutable::parse($filter['starts_before'])->endOfDay()
+                : null,
+        );
+    }
+
+    public function perPage(): int
+    {
+        return (int) $this->validated('per_page', 15);
+    }
+}
