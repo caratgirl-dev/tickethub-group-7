@@ -12,5 +12,6 @@ final readonly class EventFilters
         public ?EventCategory $category = null,
         public ?CarbonImmutable $startsAfter = null,
         public ?CarbonImmutable $startsBefore = null,
+        public string $sort = 'starts_at',
     ) {}
 }
