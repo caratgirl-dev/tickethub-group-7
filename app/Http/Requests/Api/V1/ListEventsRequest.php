@@ -10,6 +10,8 @@ use Illuminate\Validation\Rule;
 
 class ListEventsRequest extends FormRequest
 {
+    public const SORTS = ['starts_at', '-starts_at', 'title', '-title', 'price', '-price'];
+
     public function authorize(): bool
     {
         return true;
@@ -26,6 +28,7 @@ class ListEventsRequest extends FormRequest
             'filter.category' => ['sometimes', Rule::enum(EventCategory::class)],
             'filter.starts_after' => ['sometimes', 'date'],
             'filter.starts_before' => ['sometimes', 'date', 'after_or_equal:filter.starts_after'],
+            'sort' => ['sometimes', Rule::in(self::SORTS)],
             'per_page' => ['sometimes', 'integer', 'between:1,100'],
         ];
     }
@@ -44,6 +47,7 @@ class ListEventsRequest extends FormRequest
             startsBefore: isset($filter['starts_before'])
                 ? CarbonImmutable::parse($filter['starts_before'])->endOfDay()
                 : null,
+            sort: $this->validated('sort', 'starts_at'),
         );
     }
 

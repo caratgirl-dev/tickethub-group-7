@@ -21,6 +21,7 @@ class EventResource extends JsonResource
             'category' => $this->category->value,
             'starts_at' => $this->starts_at->toIso8601String(),
             'ends_at' => $this->ends_at?->toIso8601String(),
+            'price_from' => $this->whenHas('ticket_categories_min_price'),
             'venue' => new VenueResource($this->whenLoaded('venue')),
             'ticket_categories' => TicketCategoryResource::collection($this->whenLoaded('ticketCategories')),
         ];

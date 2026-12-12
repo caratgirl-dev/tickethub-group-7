@@ -5,6 +5,7 @@ namespace App\Actions;
 use App\Data\EventFilters;
 use App\Models\Event;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Database\Eloquent\Builder;
 
 class ListPublishedEvents
 {
@@ -21,9 +22,26 @@ class ListPublishedEvents
             ->when($filters->startsAfter, fn ($q, $date) => $q->startsAfter($date))
             ->when($filters->startsBefore, fn ($q, $date) => $q->startsBefore($date))
             ->with('venue')
-            ->orderBy('starts_at')
-            ->orderBy('id')
+            ->withMin('ticketCategories', 'price')
+            ->tap(fn (Builder $q) => $this->applySort($q, $filters->sort))
             ->paginate($perPage)
             ->withQueryString();
+    }
+
+    /**
+     * @param  Builder<Event>  $query
+     */
+    private function applySort(Builder $query, string $sort): void
+    {
+        $direction = str_starts_with($sort, '-') ? 'desc' : 'asc';
+
+        // Correspondance explicite : seule une colonne connue peut finir dans le ORDER BY.
+        $column = match (ltrim($sort, '-')) {
+            'title' => 'title',
+            'price' => 'ticket_categories_min_price',
+            default => 'starts_at',
+        };
+
+        $query->orderBy($column, $direction)->orderBy('id');
     }
 }
