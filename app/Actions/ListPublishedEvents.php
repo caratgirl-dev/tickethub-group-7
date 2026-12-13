@@ -21,6 +21,7 @@ class ListPublishedEvents
             ->when($filters->category, fn ($q, $category) => $q->inCategory($category))
             ->when($filters->startsAfter, fn ($q, $date) => $q->startsAfter($date))
             ->when($filters->startsBefore, fn ($q, $date) => $q->startsBefore($date))
+            ->when($filters->search, fn ($q, $search) => $q->matching($search))
             ->with('venue')
             ->withMin('ticketCategories', 'price')
             ->tap(fn (Builder $q) => $this->applySort($q, $filters->sort))
