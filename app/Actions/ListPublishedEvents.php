@@ -21,7 +21,11 @@ class ListPublishedEvents
             ->when($filters->category, fn ($q, $category) => $q->inCategory($category))
             ->when($filters->startsAfter, fn ($q, $date) => $q->startsAfter($date))
             ->when($filters->startsBefore, fn ($q, $date) => $q->startsBefore($date))
-            ->when($filters->search, fn ($q, $search) => $q->matching($search))
+            ->when($filters->search, fn ($q, $terms) => $q->search($terms)) // BIL-203
+            ->when(
+                $filters->priceMax !== null || $filters->available,
+                fn ($q) => $q->hasTicketsMatching($filters->priceMax, $filters->available)
+            )
             ->with('venue')
             ->withMin('ticketCategories', 'price')
             ->tap(fn (Builder $q) => $this->applySort($q, $filters->sort))
@@ -36,7 +40,6 @@ class ListPublishedEvents
     {
         $direction = str_starts_with($sort, '-') ? 'desc' : 'asc';
 
-        // Correspondance explicite : seule une colonne connue peut finir dans le ORDER BY.
         $column = match (ltrim($sort, '-')) {
             'title' => 'title',
             'price' => 'ticket_categories_min_price',

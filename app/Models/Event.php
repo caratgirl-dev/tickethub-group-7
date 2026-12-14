@@ -101,10 +101,21 @@ class Event extends Model
         $query->where('starts_at', '<=', $date);
     }
 
-    /** @param Builder<Event> $query */
+    /**
+     * Garde les événements ayant au moins UNE catégorie de billet qui respecte
+     * à la fois le budget et la disponibilité demandés.
+     *
+     * @param  Builder<Event>  $query
+     */
     #[Scope]
-    protected function matching(Builder $query, string $terms): void
+    protected function hasTicketsMatching(Builder $query, ?int $priceMax, bool $available): void
     {
-        $query->whereFullText(['title', 'description'], $terms);
+        $query->whereHas('ticketCategories', function (Builder $category) use ($priceMax, $available) {
+            $category
+                ->when($priceMax !== null, fn ($q) => $q->where('price', '<=', $priceMax))
+                ->when($available, fn ($q) => $q->whereRaw(
+                    'quota > (select count(*) from tickets where tickets.ticket_category_id = ticket_categories.id)'
+                ));
+        });
     }
 }
