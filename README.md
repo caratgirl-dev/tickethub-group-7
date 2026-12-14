@@ -161,3 +161,10 @@ Chaque endpoint suit le même découpage (voir l'énoncé de la séance 1) :
 | Form Request | Validation de l'entrée (422 si invalide) | `app/Http/Requests/Api/V1/` |
 | Action       | Logique métier, indépendante de HTTP     | `app/Actions/`              |
 | API Resource | Format de la réponse JSON : le contrat   | `app/Http/Resources/V1/`    |
+
+## Documentation de l'API
+
+La documentation OpenAPI (générée par Scramble) est disponible quand les conteneurs sont démarrés :
+
+- Interface : http://localhost:8000/docs/api
+- Spécification JSON : http://localhost:8000/docs/api.json
