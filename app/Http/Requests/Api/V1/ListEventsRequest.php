@@ -30,10 +30,9 @@ class ListEventsRequest extends FormRequest
             'filter.starts_before' => ['sometimes', 'date', 'after_or_equal:filter.starts_after'],
             'filter.price_max' => ['sometimes', 'integer', 'min:0'],
             'filter.available' => ['sometimes', 'boolean'],
-            'q' => ['sometimes', 'string', 'min:3', 'max:100'], // BIL-203
+            'q' => ['sometimes', 'string', 'min:3', 'max:100'],
             'sort' => ['sometimes', Rule::in(self::SORTS)],
             'per_page' => ['sometimes', 'integer', 'between:1,100'],
-            'q' => ['sometimes', 'string', 'min:3', 'max:100'],
         ];
     }
 
