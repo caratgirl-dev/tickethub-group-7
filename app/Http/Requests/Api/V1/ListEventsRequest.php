@@ -33,6 +33,7 @@ class ListEventsRequest extends FormRequest
             'q' => ['sometimes', 'string', 'min:3', 'max:100'], // BIL-203
             'sort' => ['sometimes', Rule::in(self::SORTS)],
             'per_page' => ['sometimes', 'integer', 'between:1,100'],
+            'q' => ['sometimes', 'string', 'min:3', 'max:100'],
         ];
     }
 
