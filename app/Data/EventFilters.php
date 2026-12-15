@@ -13,7 +13,7 @@ final readonly class EventFilters
         public ?CarbonImmutable $startsAfter = null,
         public ?CarbonImmutable $startsBefore = null,
         public string $sort = 'starts_at',
-        public ?string $search = null, // BIL-203
+        public ?string $search = null,
         public ?int $priceMax = null,
         public bool $available = false,
     ) {}

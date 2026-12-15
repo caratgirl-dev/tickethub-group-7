@@ -118,4 +118,11 @@ class Event extends Model
                 ));
         });
     }
+
+    /** @param Builder<Event> $query */
+    #[Scope]
+    protected function matching(Builder $query, string $terms): void
+    {
+        $query->whereFullText(['title', 'description'], $terms);
+    }
 }
