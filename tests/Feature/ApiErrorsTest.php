@@ -10,7 +10,7 @@ it('renvoie une 404 au format problem+json', function () {
 });
 
 it('renvoie une 405 au format problem+json', function () {
-    $this->postJson('/api/v1/events')
+    $this->deleteJson('/api/v1/events')
         ->assertStatus(405)
         ->assertHeader('Content-Type', 'application/problem+json')
         ->assertJson(['status' => 405]);

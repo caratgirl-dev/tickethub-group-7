@@ -19,15 +19,15 @@ afterEach(function () {
 });
 
 it('recherche par mots-clés dans le titre et la description', function () {
-    $parTitre = Event::factory()->published()->upcoming()->create([
+    $parTitre = Event::factory()->published()->state(['starts_at' => '2027-01-15 20:00:00'])->create([
         'title' => 'Soirée jazz au parc',
         'description' => 'Une scène ouverte.',
     ]);
-    $parDescription = Event::factory()->published()->upcoming()->create([
+    $parDescription = Event::factory()->published()->state(['starts_at' => '2027-01-15 20:00:00'])->create([
         'title' => 'Nuit musicale',
         'description' => 'Un quartet de jazz et de blues.',
     ]);
-    Event::factory()->published()->upcoming()->create([
+    Event::factory()->published()->state(['starts_at' => '2027-01-15 20:00:00'])->create([
         'title' => 'Match de football',
         'description' => 'Le derby de la ville.',
     ]);
@@ -42,9 +42,9 @@ it('recherche par mots-clés dans le titre et la description', function () {
 it('combine la recherche avec un autre filtre', function () {
     $abidjan = Venue::factory()->create(['city' => 'Abidjan']);
     $bouake = Venue::factory()->create(['city' => 'Bouaké']);
-    $visible = Event::factory()->published()->upcoming()->for($abidjan)->create(['title' => 'Festival jazz']);
-    Event::factory()->published()->upcoming()->for($bouake)->create(['title' => 'Festival jazz']);
-    Event::factory()->published()->upcoming()->for($abidjan)->create(['title' => 'Concert rock']);
+    $visible = Event::factory()->published()->state(['starts_at' => '2027-01-15 20:00:00'])->for($abidjan)->create(['title' => 'Festival jazz']);
+    Event::factory()->published()->state(['starts_at' => '2027-01-15 20:00:00'])->for($bouake)->create(['title' => 'Festival jazz']);
+    Event::factory()->published()->state(['starts_at' => '2027-01-15 20:00:00'])->for($abidjan)->create(['title' => 'Concert rock']);
 
     $this->getJson('/api/v1/events?q=jazz&filter[city]=Abidjan')
         ->assertOk()
