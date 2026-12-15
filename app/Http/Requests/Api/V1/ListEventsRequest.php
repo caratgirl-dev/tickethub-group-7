@@ -30,10 +30,9 @@ class ListEventsRequest extends FormRequest
             'filter.starts_before' => ['sometimes', 'date', 'after_or_equal:filter.starts_after'],
             'filter.price_max' => ['sometimes', 'integer', 'min:0'],
             'filter.available' => ['sometimes', 'boolean'],
-            'q' => ['sometimes', 'string', 'min:3', 'max:100'], // BIL-203
+            'q' => ['sometimes', 'string', 'min:3', 'max:100'],
             'sort' => ['sometimes', Rule::in(self::SORTS)],
             'per_page' => ['sometimes', 'integer', 'between:1,100'],
-            'q' => ['sometimes', 'string', 'min:3', 'max:100'],
         ];
     }
 
@@ -52,7 +51,7 @@ class ListEventsRequest extends FormRequest
                 ? CarbonImmutable::parse($filter['starts_before'])->endOfDay()
                 : null,
             sort: $this->validated('sort', 'starts_at'),
-            search: $this->validated('q'), // BIL-203
+            search: $this->validated('q'),
             priceMax: isset($filter['price_max']) ? (int) $filter['price_max'] : null,
             available: $this->boolean('filter.available'),
         );

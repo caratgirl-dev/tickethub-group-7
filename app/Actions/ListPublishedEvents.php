@@ -21,7 +21,7 @@ class ListPublishedEvents
             ->when($filters->category, fn ($q, $category) => $q->inCategory($category))
             ->when($filters->startsAfter, fn ($q, $date) => $q->startsAfter($date))
             ->when($filters->startsBefore, fn ($q, $date) => $q->startsBefore($date))
-            ->when($filters->search, fn ($q, $terms) => $q->search($terms)) // BIL-203
+            ->when($filters->search, fn ($q, $terms) => $q->matching($terms))
             ->when(
                 $filters->priceMax !== null || $filters->available,
                 fn ($q) => $q->hasTicketsMatching($filters->priceMax, $filters->available)
