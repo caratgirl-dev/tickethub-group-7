@@ -8,10 +8,11 @@ use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Validation\ValidationException;
+use Laravel\Sanctum\Http\Middleware\CheckAbilities;
+use Laravel\Sanctum\Http\Middleware\CheckForAnyAbility;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
 return Application::configure(basePath: dirname(__DIR__))
-
     ->withRouting(
         web: __DIR__.'/../routes/web.php',
         api: __DIR__.'/../routes/api.php',
@@ -19,17 +20,22 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->alias([
+            'abilities' => CheckAbilities::class,
+            'ability' => CheckForAnyAbility::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->render(function (Throwable $e, Request $request) {
             if (! $request->is('api/*')) {
-                return null; // le web garde le comportement par défaut de Laravel
+                return null;
             }
 
             if ($e instanceof HttpResponseException) {
-                return null; // la réponse est déjà construite, on la laisse passer
+                return null;
             }
+
+            $headers = [];
 
             if ($e instanceof ValidationException) {
                 $status = 422;
@@ -50,11 +56,16 @@ return Application::configure(basePath: dirname(__DIR__))
                 ];
             } elseif ($e instanceof HttpExceptionInterface) {
                 $status = $e->getStatusCode();
+                $headers = $e->getHeaders(); // garde Retry-After, X-RateLimit-*, Allow…
                 $body = [
                     'type' => 'about:blank',
                     'title' => Response::$statusTexts[$status] ?? 'Error',
                     'status' => $status,
                 ];
+
+                if ($status === 429) {
+                    $body['detail'] = 'Trop de requêtes. Réessayez plus tard.';
+                }
             } else {
                 $status = 500;
                 $body = [
@@ -66,8 +77,8 @@ return Application::configure(basePath: dirname(__DIR__))
             }
 
             return response()->json($body, $status, [
+                ...$headers,
                 'Content-Type' => 'application/problem+json',
             ]);
         });
-
     })->create();
