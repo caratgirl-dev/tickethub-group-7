@@ -20,11 +20,13 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->alias([
-            'abilities' => CheckAbilities::class,
-            'ability' => CheckForAnyAbility::class,
-        ]);
-    })
+    $middleware->alias([
+        'abilities' => \Laravel\Sanctum\Http\Middleware\CheckAbilities::class,
+        'ability' => \Laravel\Sanctum\Http\Middleware\CheckForAnyAbility::class,
+    ]);
+
+    $middleware->throttleApi(); // BIL-303 : throttle:api sur tout le groupe api
+})
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->render(function (Throwable $e, Request $request) {
             if (! $request->is('api/*')) {
@@ -81,4 +83,5 @@ return Application::configure(basePath: dirname(__DIR__))
                 'Content-Type' => 'application/problem+json',
             ]);
         });
+        
     })->create();
