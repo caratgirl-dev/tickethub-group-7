@@ -1,9 +1,11 @@
 <?php
 
+use App\Http\Middleware\DeprecateApiV1;
 use Illuminate\Support\Facades\Route;
 
-/*
-| Toutes les routes de l'API sont versionnées.
-| v1 : routes/api_v1.php (une v2 arrivera en séance 3).
-*/
-Route::prefix('v1')->name('v1.')->group(base_path('routes/api_v1.php'));
+Route::prefix('v1')
+    ->name('v1.')
+    ->middleware([DeprecateApiV1::class, 'throttle:api'])
+    ->group(base_path('routes/api_v1.php'));
+
+// Le groupe v2 (BIL-304) n'a PAS ce middleware.
