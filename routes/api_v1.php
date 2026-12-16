@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/events', [EventController::class, 'index'])->name('events.index');
 Route::get('/events/{event}', [EventController::class, 'show'])->name('events.show');
+
 Route::post('/auth/tokens', [TokenController::class, 'store'])
     ->middleware('throttle:login')
     ->name('auth.tokens.store');

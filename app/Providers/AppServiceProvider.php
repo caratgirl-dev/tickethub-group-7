@@ -17,9 +17,15 @@ class AppServiceProvider extends ServiceProvider
         //
     }
 
+    /**
+     * Bootstrap any application services.
+     */
     public function boot(): void
     {
-        RateLimiter::for('login', fn (Request $request) => Limit::perMinute(5)->by($request->input('email').'|'.$request->ip())
-        );
+        RateLimiter::for('api', fn (Request $request) => Limit::perMinute(config()->integer('api.rate_limit'))
+            ->by($request->user()?->id ?: $request->ip()));
+
+        RateLimiter::for('login', fn (Request $request) => Limit::perMinute(5)
+            ->by($request->input('email').'|'.$request->ip()));
     }
 }
