@@ -12,8 +12,8 @@ beforeEach(function () {
 it('filtre par ville', function () {
     $abidjan = Venue::factory()->create(['city' => 'Abidjan']);
     $bouake = Venue::factory()->create(['city' => 'Bouaké']);
-    $visible = Event::factory()->published()->upcoming()->for($abidjan)->create();
-    Event::factory()->published()->upcoming()->for($bouake)->create();
+    $visible = Event::factory()->published()->state(['starts_at' => '2027-01-15 20:00:00'])->for($abidjan)->create();
+    Event::factory()->published()->state(['starts_at' => '2027-01-15 20:00:00'])->for($bouake)->create();
 
     $this->getJson('/api/v1/events?filter[city]=Abidjan')
         ->assertOk()
@@ -22,8 +22,8 @@ it('filtre par ville', function () {
 });
 
 it('filtre par catégorie', function () {
-    $visible = Event::factory()->published()->upcoming()->create(['category' => EventCategory::Concert]);
-    Event::factory()->published()->upcoming()->create(['category' => EventCategory::Sport]);
+    $visible = Event::factory()->published()->state(['starts_at' => '2027-01-15 20:00:00'])->create(['category' => EventCategory::Concert]);
+    Event::factory()->published()->state(['starts_at' => '2027-01-15 20:00:00'])->create(['category' => EventCategory::Sport]);
 
     $this->getJson('/api/v1/events?filter[category]=concert')
         ->assertOk()

@@ -16,7 +16,7 @@ use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
         web: __DIR__.'/../routes/web.php',
-        api: __DIR__.'/../routes/api.php',
+        api: __DIR__.'/../routes/aphttps://github.com/caratgirl-dev/tickethub-group-7/pull/20/conflict?name=config%252Fapi.php&ancestor_oid=9f9330ce5004202d16bbe0db66898e05a3d092d6&base_oid=c7236278a88c475a88b023876f720f96b9e2bf4f&head_oid=27f6180a1ee90bbb84bfcded9d24960bc46144b9i.php',
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
     )
