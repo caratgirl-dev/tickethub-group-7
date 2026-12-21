@@ -20,6 +20,11 @@ class DeprecateApiV1
     {
         $response = $next($request);
 
+        // Placé en tête de tout le groupe api : on n'agit que sur la v1
+        if (! $request->is('api/v1/*')) {
+            return $response;
+        }
+
         $deprecatedAt = CarbonImmutable::parse(config('api.v1_deprecated_at'), 'UTC');
         $sunsetAt = CarbonImmutable::parse(config('api.v1_sunset_at'), 'UTC');
 

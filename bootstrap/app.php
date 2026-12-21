@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\DeprecateApiV1;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -20,13 +21,17 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-    $middleware->alias([
-        'abilities' => \Laravel\Sanctum\Http\Middleware\CheckAbilities::class,
-        'ability' => \Laravel\Sanctum\Http\Middleware\CheckForAnyAbility::class,
-    ]);
+        $middleware->alias([
+            'abilities' => CheckAbilities::class,
+            'ability' => CheckForAnyAbility::class,
+        ]);
 
-    $middleware->throttleApi(); // BIL-303 : throttle:api sur tout le groupe api
-})
+        $middleware->api(prepend: [
+            DeprecateApiV1::class,
+        ]);
+
+        $middleware->throttleApi(); // BIL-303
+    })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->render(function (Throwable $e, Request $request) {
             if (! $request->is('api/*')) {
@@ -83,5 +88,5 @@ return Application::configure(basePath: dirname(__DIR__))
                 'Content-Type' => 'application/problem+json',
             ]);
         });
-        
+
     })->create();
