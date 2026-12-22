@@ -1,0 +1,143 @@
+{
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "liste filtrée : statut 200": {
+                "name": "liste filtrée : statut 200",
+                "path": "::liste filtrée : statut 200",
+                "id": "a24b4fef7f5a26e3ff346f80d2dd922a",
+                "passes": 32,
+                "fails": 0
+            },
+            "détail : statut 200": {
+                "name": "détail : statut 200",
+                "path": "::détail : statut 200",
+                "id": "32f15305930b4d8b6e1f812bbc557569",
+                "passes": 32,
+                "fails": 0
+            }
+        }
+    },
+    "metrics": {
+        "http_req_receiving": {
+            "avg": 0.4808004153846154,
+            "min": 0.157635,
+            "med": 0.306243,
+            "max": 2.221704,
+            "p(90)": 1.0773024000000002,
+            "p(95)": 1.5300971999999997
+        },
+        "http_reqs": {
+            "count": 65,
+            "rate": 0.6409074090814597
+        },
+        "data_sent": {
+            "count": 7922,
+            "rate": 78.11182299605115
+        },
+        "data_received": {
+            "rate": 3281.061390051625,
+            "count": 332761
+        },
+        "http_req_waiting": {
+            "avg": 24037.348249107697,
+            "min": 8750.202122,
+            "med": 21489.16554,
+            "max": 57381.579302,
+            "p(90)": 45105.93455880001,
+            "p(95)": 51220.89804919999
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 65,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "http_req_sending": {
+            "avg": 0.9057481692307695,
+            "min": 0.014624,
+            "med": 0.063738,
+            "max": 3.696739,
+            "p(90)": 3.0383332000000003,
+            "p(95)": 3.3691187999999994
+        },
+        "iteration_duration": {
+            "avg": 49875.497808387096,
+            "min": 32541.464187,
+            "med": 47176.657516,
+            "max": 81785.699028,
+            "p(90)": 67265.8673,
+            "p(95)": 76696.80777300001
+        },
+        "iterations": {
+            "count": 31,
+            "rate": 0.30566353356192694
+        },
+        "http_req_duration{expected_response:true}": {
+            "max": 57381.945926,
+            "p(90)": 45109.78879060001,
+            "p(95)": 51223.18597999999,
+            "avg": 24038.734797692297,
+            "min": 8750.493057,
+            "med": 21489.521317
+        },
+        "http_req_blocked": {
+            "p(90)": 3.061819200000001,
+            "p(95)": 3.4981514,
+            "avg": 0.8844383230769224,
+            "min": 0.005315,
+            "med": 0.014068,
+            "max": 5.175108
+        },
+        "http_req_duration": {
+            "p(90)": 45109.78879060001,
+            "p(95)": 51223.18597999999,
+            "avg": 24038.734797692297,
+            "min": 8750.493057,
+            "med": 21489.521317,
+            "max": 57381.945926,
+            "thresholds": {
+                "p(95)<500": true
+            }
+        },
+        "vus": {
+            "value": 1,
+            "min": 0,
+            "max": 20
+        },
+        "vus_max": {
+            "min": 20,
+            "max": 20,
+            "value": 20
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "http_req_connecting": {
+            "avg": 0.7427579076923079,
+            "min": 0,
+            "med": 0,
+            "max": 3.457402,
+            "p(90)": 2.7233678,
+            "p(95)": 3.1531414
+        },
+        "checks": {
+            "passes": 64,
+            "fails": 0,
+            "value": 1
+        }
+    },
+    "setup_data": {
+        "eventId": 14337
+    }
+}
