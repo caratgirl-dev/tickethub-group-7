@@ -21,6 +21,30 @@ services:
       redis:
         condition: service_healthy
 
+  # Worker : exécute les jobs déposés dans la file Redis (BIL-401)
+  queue:
+    build:
+      context: .
+      dockerfile: docker/app/Dockerfile
+      args:
+        USER_ID: ${USER_ID:-1000}
+        GROUP_ID: ${GROUP_ID:-1000}
+    command: ["php", "/var/www/html/artisan", "queue:work", "--tries=3"]
+    volumes:
+      - .:/var/www/html
+    environment:
+      PHP_OPCACHE_ENABLE: "0"
+      SHOW_WELCOME_MESSAGE: "false"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "healthcheck-queue"]
+      start_period: 10s
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
   mysql:
     image: mysql:8.4
     ports:
