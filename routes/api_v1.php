@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\V1\EventController;
 use App\Http\Controllers\Api\V1\ManageEventController;
+use App\Http\Controllers\Api\V1\OrderController;
 use App\Http\Controllers\Api\V1\TokenController;
 use Illuminate\Support\Facades\Route;
 
@@ -27,3 +28,7 @@ Route::middleware(['auth:sanctum', 'abilities:events:write'])->group(function ()
     Route::patch('/events/{event}', [ManageEventController::class, 'update'])->name('events.update');
     Route::post('/events/{event}/publish', [ManageEventController::class, 'publish'])->name('events.publish');
 });
+
+Route::post('/orders', [OrderController::class, 'store'])
+    ->middleware('auth:sanctum') // il faut être connecté (sinon 401)
+    ->name('orders.store');
