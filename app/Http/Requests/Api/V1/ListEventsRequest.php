@@ -31,6 +31,7 @@ class ListEventsRequest extends FormRequest
             'filter.price_max' => ['sometimes', 'integer', 'min:0'],
             'filter.available' => ['sometimes', 'boolean'],
             'q' => ['sometimes', 'string', 'min:3', 'max:100'],
+            'page' => ['sometimes', 'integer', 'min:1'],
             'sort' => ['sometimes', Rule::in(self::SORTS)],
             'per_page' => ['sometimes', 'integer', 'between:1,100'],
         ];

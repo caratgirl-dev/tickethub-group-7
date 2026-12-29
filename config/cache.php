@@ -35,9 +35,9 @@ return [
     'stores' => [
 
         'array' => [
-            'driver' => 'array',
-            'serialize' => false,
-        ],
+    'driver' => 'array',
+    'serialize' => (bool) env('CACHE_ARRAY_SERIALIZE', false),
+],
 
         'database' => [
             'driver' => 'database',
