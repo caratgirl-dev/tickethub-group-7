@@ -17,8 +17,8 @@ Vous construisez, en équipe, l'API back-end d'une plateforme de billetterie d'�
 ### Installation
 
 ```bash
-git clone <url-du-repo> ticket hub-group-7
-cd ticket hub-group-7
+git clone https://github.com/caratgirl-dev/tickethub-group-7.git
+cd tickethub-group-7
 cp .env.example .env
 docker compose up -d
 docker compose exec app composer install
@@ -28,6 +28,16 @@ docker compose exec app php artisan migrate
 
 L'application est disponible sur http://localhost:8000
 (vérification : http://localhost:8000/up doit afficher « Application up »).
+
+
+### Cache et files de tâches (Redis)
+
+Le cache et les files utilisent Redis. Vérifiez que votre `.env` contient
+`CACHE_STORE=redis` et `QUEUE_CONNECTION=redis`.
+
+Le service `queue` (worker) démarre avec `docker compose up -d`.
+Pour vérifier qu'il tourne : `docker compose ps`.
+Après la modification d'un job, redémarrez-le : `docker compose restart queue`.
 
 ### Tests
 

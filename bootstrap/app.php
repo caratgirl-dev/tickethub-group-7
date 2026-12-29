@@ -1,5 +1,6 @@
 <?php
 
+use App\Exceptions\NotEnoughSeatsException;
 use App\Http\Middleware\DeprecateApiV1;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Foundation\Application;
@@ -72,6 +73,11 @@ return Application::configure(basePath: dirname(__DIR__))
 
                 if ($status === 429) {
                     $body['detail'] = 'Trop de requêtes. Réessayez plus tard.';
+                }
+
+                if ($e instanceof NotEnoughSeatsException) {
+                    $body['detail'] = $e->getMessage();
+                    $body['remaining'] = $e->remaining;
                 }
             } else {
                 $status = 500;
