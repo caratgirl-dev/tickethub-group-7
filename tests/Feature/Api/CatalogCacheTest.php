@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\EventStatus;
 use App\Models\Event;
 use App\Models\Ticket;
 use App\Models\TicketCategory;
@@ -85,7 +86,7 @@ it('invalide le cache quand un événement est publié', function () {
 
     $this->getJson('/api/v1/events')->assertJsonCount(0, 'data');
 
-    $event->update(['status' => \App\Enums\EventStatus::Published]);
+    $event->update(['status' => EventStatus::Published]);
 
     $this->getJson('/api/v1/events')->assertJsonCount(1, 'data');
 });
@@ -115,7 +116,7 @@ it('ne met pas en cache un brouillon', function () {
 
     $this->getJson("/api/v1/events/{$event->id}")->assertNotFound();
 
-    $event->update(['status' => \App\Enums\EventStatus::Published]);
+    $event->update(['status' => EventStatus::Published]);
 
     $this->getJson("/api/v1/events/{$event->id}")->assertOk();
 });

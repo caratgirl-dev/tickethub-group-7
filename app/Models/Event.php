@@ -5,7 +5,6 @@ namespace App\Models;
 use App\Enums\EventCategory;
 use App\Enums\EventStatus;
 use Carbon\CarbonInterface;
-use Illuminate\Support\Facades\Cache;
 use Database\Factories\EventFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
@@ -15,6 +14,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
+use Illuminate\Support\Facades\Cache;
 
 #[Fillable(['organizer_id', 'venue_id', 'title', 'description', 'category', 'status', 'starts_at', 'ends_at'])]
 class Event extends Model
@@ -34,14 +34,15 @@ class Event extends Model
             'ends_at' => 'datetime',
         ];
     }
+
     /**
- * Vide le cache du catalogue dès qu'un événement est créé, modifié, publié ou supprimé.
- */
-protected static function booted(): void
-{
-    static::saved(fn () => Cache::tags(['events'])->flush());
-    static::deleted(fn () => Cache::tags(['events'])->flush());
-}
+     * Vide le cache du catalogue dès qu'un événement est créé, modifié, publié ou supprimé.
+     */
+    protected static function booted(): void
+    {
+        static::saved(fn () => Cache::tags(['events'])->flush());
+        static::deleted(fn () => Cache::tags(['events'])->flush());
+    }
 
     public function organizer(): BelongsTo
     {
