@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Cache;
 
 /**
  * Catégorie de billets d'un événement (Standard, VIP…).
@@ -28,6 +29,12 @@ class TicketCategory extends Model
             'price' => 'decimal:2',
             'quota' => 'integer',
         ];
+    }
+
+    protected static function booted(): void
+    {
+        static::saved(fn () => Cache::tags(['events'])->flush());
+        static::deleted(fn () => Cache::tags(['events'])->flush());
     }
 
     public function event(): BelongsTo

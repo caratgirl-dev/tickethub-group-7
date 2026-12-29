@@ -1,5 +1,6 @@
 <?php
 
+use App\Exceptions\NotEnoughSeatsException;
 use App\Http\Middleware\DeprecateApiV1;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Foundation\Application;
@@ -70,12 +71,21 @@ return Application::configure(basePath: dirname(__DIR__))
                     'status' => $status,
                 ];
 
+                // BIL-404 : en-tête Idempotency-Key manquant
+                if ($status === 400) {
+                    $body['detail'] = $e->getMessage();
+                }
+
+                // BIL-303 : limitation de débit
                 if ($status === 429) {
                     $body['detail'] = 'Trop de requêtes. Réessayez plus tard.';
                 }
-                if ($status === 400) {
-    $body['detail'] = $e->getMessage();
-}
+
+                // BIL-403 : plus assez de places
+                if ($e instanceof NotEnoughSeatsException) {
+                    $body['detail'] = $e->getMessage();
+                    $body['remaining'] = $e->remaining;
+                }
             } else {
                 $status = 500;
                 $body = [
@@ -91,5 +101,4 @@ return Application::configure(basePath: dirname(__DIR__))
                 'Content-Type' => 'application/problem+json',
             ]);
         });
-
     })->create();

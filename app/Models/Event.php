@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
+use Illuminate\Support\Facades\Cache;
 
 #[Fillable(['organizer_id', 'venue_id', 'title', 'description', 'category', 'status', 'starts_at', 'ends_at'])]
 class Event extends Model
@@ -32,6 +33,15 @@ class Event extends Model
             'starts_at' => 'datetime',
             'ends_at' => 'datetime',
         ];
+    }
+
+    /**
+     * Vide le cache du catalogue dès qu'un événement est créé, modifié, publié ou supprimé.
+     */
+    protected static function booted(): void
+    {
+        static::saved(fn () => Cache::tags(['events'])->flush());
+        static::deleted(fn () => Cache::tags(['events'])->flush());
     }
 
     public function organizer(): BelongsTo
