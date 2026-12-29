@@ -2,6 +2,7 @@
 
 use App\Enums\EventStatus;
 use App\Models\Event;
+use App\Models\Order;
 use App\Models\Ticket;
 use App\Models\TicketCategory;
 use Illuminate\Support\Facades\DB;
@@ -98,7 +99,9 @@ it('ne fige pas les places restantes plus de 30 secondes', function () {
     $this->getJson("/api/v1/events/{$event->id}")
         ->assertJsonPath('data.ticket_categories.0.remaining', 10);
 
-    Ticket::factory()->for($category)->create(); // un achat : pas d'invalidation
+    // Commande liée au même événement, pour ne pas en créer un autre (ce qui viderait le cache)
+    $order = Order::factory()->paid()->for($event)->create();
+    Ticket::factory()->for($category)->for($order)->create(); // un achat : pas d'invalidation
 
     // Encore dans le cache : valeur ancienne
     $this->getJson("/api/v1/events/{$event->id}")
