@@ -73,6 +73,9 @@ return Application::configure(basePath: dirname(__DIR__))
                 if ($status === 429) {
                     $body['detail'] = 'Trop de requêtes. Réessayez plus tard.';
                 }
+                if ($status === 400) {
+    $body['detail'] = $e->getMessage();
+}
             } else {
                 $status = 500;
                 $body = [
