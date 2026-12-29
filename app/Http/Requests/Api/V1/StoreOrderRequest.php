@@ -26,4 +26,21 @@ class StoreOrderRequest extends FormRequest
             'holders.*' => ['required', 'string', 'max:255'],
         ];
     }
+
+    public function idempotencyKey(): string
+    {
+        return (string) $this->header('Idempotency-Key');
+    }
+
+    /**
+     * Empreinte du corps de la requête, pour détecter « même clé, corps différent ».
+     */
+    public function fingerprint(): string
+    {
+        return hash('sha256', (string) json_encode([
+            'ticket_category_id' => (int) $this->validated('ticket_category_id'),
+            'quantity' => (int) $this->validated('quantity'),
+            'holders' => array_values($this->validated('holders')),
+        ]));
+    }
 }
