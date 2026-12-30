@@ -71,6 +71,14 @@ return Application::configure(basePath: dirname(__DIR__))
                     'status' => $status,
                 ];
 
+                // BIL-105 : le champ detail est présent sur toutes les erreurs
+                $body['detail'] = match ($status) {
+                    403 => 'Accès refusé.',
+                    404 => 'Ressource introuvable.',
+                    405 => 'Méthode non autorisée pour cette adresse.',
+                    default => 'La requête a échoué.',
+                };
+
                 // BIL-404 : en-tête Idempotency-Key manquant
                 if ($status === 400) {
                     $body['detail'] = $e->getMessage();

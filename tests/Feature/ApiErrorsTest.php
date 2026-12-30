@@ -46,3 +46,13 @@ it('ne touche pas aux erreurs des pages web', function () {
     expect($response->headers->get('Content-Type'))
         ->not->toContain('application/problem+json');
 });
+
+it('met un champ detail sur les 404 et les 405', function () {
+    $this->getJson('/api/v1/events/999999')
+        ->assertStatus(404)
+        ->assertJsonPath('detail', 'Ressource introuvable.');
+
+    $this->deleteJson('/api/v1/events')
+        ->assertStatus(405)
+        ->assertJsonPath('detail', 'Méthode non autorisée pour cette adresse.');
+});
