@@ -5,6 +5,7 @@ namespace App\Actions;
 use App\Enums\EventStatus;
 use App\Enums\OrderStatus;
 use App\Exceptions\NotEnoughSeatsException;
+use App\Jobs\GenerateTickets;
 use App\Models\Event;
 use App\Models\Order;
 use App\Models\TicketCategory;
@@ -87,6 +88,9 @@ class PurchaseTickets
         // On ne vide le cache que si des billets ont réellement été vendus
         if ($order->wasRecentlyCreated) {
             Cache::tags(['events'])->flush();
+
+            // PDF et e-mail en arrière-plan : le client n'attend pas
+            GenerateTickets::dispatch($order)->afterCommit();
         }
 
         return $order->load('tickets');
