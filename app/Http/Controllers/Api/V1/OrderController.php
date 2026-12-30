@@ -14,7 +14,9 @@ class OrderController extends Controller
     /**
      * Acheter des billets.
      *
-     * Réservé aux clients. Répond 409 s'il ne reste pas assez de places.
+     * Réservé aux clients. L'en-tête `Idempotency-Key` est obligatoire (400 sinon) :
+     * renvoyer la même clé renvoie la même commande, sans nouvel achat.
+     * Répond 409 s'il ne reste pas assez de places.
      */
     public function store(StoreOrderRequest $request, PurchaseTickets $action): JsonResponse
     {
@@ -25,8 +27,17 @@ class OrderController extends Controller
             $user,
             (int) $request->validated('ticket_category_id'),
             $request->validated('holders'),
+            $request->idempotencyKey(),
+            $request->fingerprint(),
         );
 
-        return (new OrderResource($order))->response()->setStatusCode(201);
+        $response = (new OrderResource($order))->response()->setStatusCode(201);
+
+        // Indique au client qu'il s'agit d'un renvoi d'une commande déjà créée
+        if (! $order->wasRecentlyCreated) {
+            $response->header('Idempotent-Replayed', 'true');
+        }
+
+        return $response;
     }
 }

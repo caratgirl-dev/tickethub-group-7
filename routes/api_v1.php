@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\V1\EventController;
 use App\Http\Controllers\Api\V1\ManageEventController;
 use App\Http\Controllers\Api\V1\OrderController;
 use App\Http\Controllers\Api\V1\TokenController;
+use App\Http\Middleware\RequireIdempotencyKey;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/events', [EventController::class, 'index'])->name('events.index');
@@ -23,12 +24,6 @@ Route::middleware(['auth:sanctum', 'abilities:events:write'])->group(function ()
     Route::post('/events/{event}/publish', [ManageEventController::class, 'publish'])->name('events.publish');
 });
 
-Route::middleware(['auth:sanctum', 'abilities:events:write'])->group(function () {
-    Route::post('/events', [ManageEventController::class, 'store'])->name('events.store');
-    Route::patch('/events/{event}', [ManageEventController::class, 'update'])->name('events.update');
-    Route::post('/events/{event}/publish', [ManageEventController::class, 'publish'])->name('events.publish');
-});
-
 Route::post('/orders', [OrderController::class, 'store'])
-    ->middleware('auth:sanctum') // il faut être connecté (sinon 401)
+    ->middleware(['auth:sanctum', RequireIdempotencyKey::class])
     ->name('orders.store');

@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['user_id', 'event_id', 'status', 'total', 'currency', 'paid_at'])]
+#[Fillable(['user_id', 'event_id', 'status', 'total', 'currency', 'paid_at', 'idempotency_key', 'request_hash'])]
 class Order extends Model
 {
     /** @use HasFactory<OrderFactory> */

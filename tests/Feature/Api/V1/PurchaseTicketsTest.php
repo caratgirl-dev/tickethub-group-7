@@ -3,6 +3,7 @@
 use App\Models\Event;
 use App\Models\TicketCategory;
 use App\Models\User;
+use Illuminate\Support\Str;
 use Laravel\Sanctum\Sanctum;
 
 it('vend la dernière place (201) puis refuse le second achat (409)', function () {
@@ -16,11 +17,14 @@ it('vend la dernière place (201) puis refuse le second achat (409)', function (
         'holders' => ['Awa Koné'],
     ];
 
-    $this->postJson('/api/v1/orders', $payload)
+    $this->withHeader('Idempotency-Key', (string) Str::uuid())
+        ->postJson('/api/v1/orders', $payload)
         ->assertCreated()
         ->assertJsonPath('data.tickets.0.holder_name', 'Awa Koné');
 
-    $this->postJson('/api/v1/orders', $payload)
+    // Nouvelle clé : c'est un second achat, pas un renvoi du premier
+    $this->withHeader('Idempotency-Key', (string) Str::uuid())
+        ->postJson('/api/v1/orders', $payload)
         ->assertStatus(409)
         ->assertJsonPath('remaining', 0);
 
@@ -32,15 +36,19 @@ it('refuse un achat pour un événement non publié (422)', function () {
     $category = TicketCategory::factory()->for($event)->create();
     Sanctum::actingAs(User::factory()->customer()->create());
 
-    $this->postJson('/api/v1/orders', [
-        'ticket_category_id' => $category->id,
-        'quantity' => 1,
-        'holders' => ['Awa Koné'],
-    ])->assertUnprocessable();
+    $this->withHeader('Idempotency-Key', (string) Str::uuid())
+        ->postJson('/api/v1/orders', [
+            'ticket_category_id' => $category->id,
+            'quantity' => 1,
+            'holders' => ['Awa Koné'],
+        ])
+        ->assertUnprocessable();
 });
 
 it('refuse l\'achat à un organisateur (403)', function () {
     Sanctum::actingAs(User::factory()->organizer()->create());
 
-    $this->postJson('/api/v1/orders', [])->assertForbidden();
+    $this->withHeader('Idempotency-Key', (string) Str::uuid())
+        ->postJson('/api/v1/orders', [])
+        ->assertForbidden();
 });
