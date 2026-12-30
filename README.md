@@ -1,12 +1,8 @@
-# TicketHub — API de billetterie (dépôt de départ)
+# TicketHub — API de billetterie
 
 Projet fil rouge du module **Back-end avancé : Laravel, API et données** (IFRAN · B3 DEV).
 
-Vous construisez, en équipe, l'API back-end d'une plateforme de billetterie d'événements : concerts, matchs, conférences. Ce dépôt fournit le socle : Laravel, l'environnement Docker, le modèle de données et un jeu de données volumineux. **Aucun endpoint n'est encore écrit** : c'est votre travail, séance après séance.
-
-## Démarrage
-
-> **À rédiger par votre équipe (ticket BIL-101).** Décrivez ici, pas à pas, comment lancer le projet sur une machine neuve. Un autre membre de l'équipe doit pouvoir suivre cette section sans aide.
+API back-end d'une plateforme de billetterie d'événements (concerts, matchs, conférences) : catalogue, jetons d'accès, achat de billets et envoi des billets en PDF.
 
 ## Démarrage
 
@@ -23,7 +19,7 @@ cp .env.example .env
 docker compose up -d
 docker compose exec app composer install
 docker compose exec app php artisan key:generate
-docker compose exec app php artisan migrate
+docker compose exec app php artisan migrate --seed
 ```
 
 L'application est disponible sur http://localhost:8000
