@@ -10,14 +10,14 @@
 - Base `full` (`SEED_SCALE=full`), table `tickets`, tri par `id`, 15 éléments par page
 - Médiane de 7 exécutions, après une exécution de chauffe
 - Script : `scripts/mesure_pagination.php`
-- Nombre de billets : <!--TOTAL--> à mesurer
+- Nombre de billets : <!--TOTAL--> 513 883
 
 ## Mesures
 
 | Méthode            | Page 1                  | Page 20 000                 |
 | ------------------ | ----------------------- | --------------------------- |
-| `paginate()`       | <!--P1--> 34,76 ms      | <!--P20000-->92,37 ms   |
-| `cursorPaginate()` | <!--C1--> 0,71 ms       | <!--C20000--> 1,00 ms   |
+| `paginate()`       | <!--P1--> 56,04 ms | <!--P20000--> 217,00 ms |
+| `cursorPaginate()` | <!--C1--> 1,98 ms | <!--C20000--> 2,52 ms |
 
 ## Décision
 
